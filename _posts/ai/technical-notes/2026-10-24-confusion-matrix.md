@@ -8,6 +8,7 @@ math: true
 img_path: "/assets/img/posts/ai/technical-notes/2026-10-24-confusion-matrix"
 image:
   path: "/assets/img/posts/ai/technical-notes/2026-10-24-confusion-matrix/thumbnail.png"
+tags: [machine learning, evaluation metrics, classification, confusion matrix]
 ---
 
 > **해당 포스트는 [`"An introduction to ROC analysis"(Pattern Recognition Letters, 2006년)`](https://www.researchgate.net/publication/222511520_Introduction_to_ROC_analysis)를 참고하여 작성했습니다. `ROC` 분석에 대해서 더 알고 싶으신 분은 해당 논문을 한 번 읽어보시길 권해드립니다.**

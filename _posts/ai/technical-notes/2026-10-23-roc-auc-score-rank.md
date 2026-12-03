@@ -4,6 +4,7 @@ categories:
 - AI
 - Technical Notes
 img_path: "/assets/img/posts/ai/prompt-engineering/technical-notes/2026-10-23-roc-auc-score-rank"
+tags: [machine learning, evaluation metrics, classification, roc-auc]
 ---
 
 ## **ROC-AUC(Area Under the ROC Curve)란?**

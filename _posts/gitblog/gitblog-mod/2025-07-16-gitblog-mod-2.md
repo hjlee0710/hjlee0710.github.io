@@ -4,6 +4,7 @@ categories:
 - Gitblog
 - Jekyll기반 Chirpy 테마 Gitblog 수정
 img_path: "/assets/img/posts/gitblog/gitblog-mod/2025-07-16-gitblog-mod-2"
+tags: [jekyll, chirpy, css, customization]
 ---
 
 ## **Title과 Tagline 수정하기**

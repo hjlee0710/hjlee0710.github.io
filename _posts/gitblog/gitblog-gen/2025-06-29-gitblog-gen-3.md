@@ -4,6 +4,7 @@ categories:
 - Gitblog
 - Jekyll기반  Chirpy 테마 Gitblog 생성
 img_path: "/assets/img/posts/gitblog/gitblog-gen/2025-06-29-gitblog-gen-3"
+tags: [jekyll, github pages, seo, google search console]
 ---
 
 ## **검색 엔진 노출?**

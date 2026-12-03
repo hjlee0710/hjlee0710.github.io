@@ -4,6 +4,7 @@ categories:
 - Gitblog
 - Jekyll기반  Chirpy 테마 Gitblog 생성
 img_path: /assets/img/posts/gitblog/gitblog-gen/2025-06-16-gitblog-gen-2
+tags: [jekyll, chirpy, github pages, deployment]
 ---
 
 ## **Chirpy 테마란?**

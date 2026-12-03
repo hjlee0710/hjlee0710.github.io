@@ -4,6 +4,7 @@ categories:
 - Gitblog
 - Jekyll기반 Chirpy 테마 Gitblog 수정
 img_path: "/assets/img/posts/gitblog/gitblog-mod/2025-06-16-gitblog-mod-1"
+tags: [jekyll, chirpy, configuration]
 ---
 
 ## **_config.yml 수정**

@@ -6,6 +6,7 @@ categories:
 img_path: "/assets/img/posts/develop/setting/2026-08-13-bluetooth-setting"
 image:
   path: "/assets/img/posts/develop/setting/2026-08-13-bluetooth-setting/thumbnail.png"
+tags: [ubuntu, linux, bluetooth, dual boot]
 ---
 
 ## **배경**
