@@ -6,6 +6,7 @@ categories:
 img_path: "/assets/img/posts/ai/prompt-engineering/2025-12-05-prompt-engineering-CoF-4"
 image:
   path: "/assets/img/posts/ai/prompt-engineering/2025-12-05-prompt-engineering-CoF-4/1.png"
+tags: [llm, prompt engineering, chain of thought, paper review]
 ---
 
 ## **들어가기 전에**

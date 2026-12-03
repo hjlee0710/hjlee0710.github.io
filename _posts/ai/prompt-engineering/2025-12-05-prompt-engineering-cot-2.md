@@ -6,6 +6,7 @@ categories:
 img_path: "/assets/img/posts/ai/prompt-engineering/2025-12-05-prompt-engineering-CoF-2"
 image:
   path: "/assets/img/posts/ai/prompt-engineering/2025-12-05-prompt-engineering-CoF-2/1.png"
+tags: [llm, prompt engineering, chain of thought, paper review]
 ---
 ## **실험**
 [**"[Prompt Engineering] CoT 논문 리뷰 - ① 서론"**](../prompt-engineering-cot-1/#arithmetic-reasoning수리-추론)에서 설명드렸듯이 `CoT`는 `Arithmetic(수리)`, `Commonsense(상식적)`, `Symbolic(논리)` 추론 성능을 향상시키는 `Prompt` 기술입니다. 그래서 해당 논문에서는 아래와 같은 3가지의 추론 성능을 기준으로 실험했습니다.

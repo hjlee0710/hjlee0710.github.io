@@ -6,6 +6,7 @@ categories:
 img_path: "/assets/img/posts/ai/prompt-engineering/2025-12-05-prompt-engineering-CoF-1"
 image:
   path: "/assets/img/posts/ai/prompt-engineering/2025-12-05-prompt-engineering-CoF-1/1.png"
+tags: [llm, prompt engineering, chain of thought, paper review]
 ---
 
 ## **CoT(Chain of Thought)이란?**
