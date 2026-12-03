@@ -9,3 +9,23 @@
 ';
 
 /* append your custom style below */
+
+/* 게시글 상단 대표 이미지의 원본 비율 유지 */
+#post-container img.preview-img {
+  aspect-ratio: auto;
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+/* 게시글 상단 대표 이미지 잘림 방지 */
+article header .preview-img {
+  aspect-ratio: auto;
+  height: auto;
+}
+
+article header .preview-img img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
