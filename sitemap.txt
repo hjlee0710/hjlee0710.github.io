@@ -1,0 +1,9 @@
+---
+layout: null
+permalink: /sitemap.txt
+sitemap: false
+---
+{{ site.url }}{{ site.baseurl }}/
+{%- for post in site.posts %}
+{{ post.url | absolute_url }}
+{%- endfor %}
