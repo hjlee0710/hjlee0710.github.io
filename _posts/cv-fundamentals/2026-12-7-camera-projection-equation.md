@@ -14,7 +14,7 @@ tags: [computer vision, camera geometry, pinhole camera model, camera projection
 
 ## **들어가기 전에**
 
-`Computer Vision`에서는 3차원 공간상의 점(`3D Point`)과 2차원 이미지상의 점(`2D Image Point`) 사이의 기하학적 관계를 다루는 경우가 많습니다. 대표적으로 `LiDAR-Camera Calibration`에서는 `LiDAR`로부터 취득한 `3D Point Cloud`를 `Camera`로부터 취득한 `2D Image`에 `투영(Projection)`하기 위해 두 센서 사이의 기하학적 관계를 알아야 합니다.
+`Computer Vision`에서는 `3차원 공간상의 점(3D Point)`과 `2차원 이미지상의 점(2D Image Point)` 사이의 기하학적 관계를 다루는 경우가 많습니다. 대표적으로 `LiDAR-Camera Calibration`에서는 `LiDAR`로부터 취득한 `3D Point Cloud`를 `Camera`로부터 취득한 `2D Image`에 `투영(Projection)`하기 위해 두 센서 사이의 기하학적 관계를 알아야 합니다.
 
 그렇다면 3차원 공간상의 점을 어떻게 2차원 이미지상의 픽셀 좌표로 표현할 수 있을까요?
 
