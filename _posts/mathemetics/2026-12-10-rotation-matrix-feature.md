@@ -574,35 +574,132 @@ $$
 
 ## **Rotation Matrix와 Orthogonal Matrix의 관계**
 
-지금까지 살펴본 것처럼 회전 행렬은 역행렬과 전치 행렬이 동일하다는 특성을 가집니다.
+지금까지 살펴본 것처럼 회전 행렬은 열벡터들이 정규직교 관계를 만족하며, 역행렬과 전치 행렬이 동일하다는 특성을 가집니다.
 
-그렇다면 이러한 특성은 회전 행렬에서만 성립하는 것일까요?
+그렇다면 이러한 특성은 회전 행렬에서만 성립하는 것일까요? 이를 이해하기 위해 먼저 정규직교하는 열벡터로 구성된 행렬을 살펴보겠습니다.
+
+### **Orthonormal Matrix (정규직교 행렬)**
+
+정규직교하는 열벡터로 구성된 행렬을 `Orthonormal Matrix(정규직교 행렬)`라고 합니다.
+
+예를 들어 다음과 같은 $$m\times n$$ 크기의 Orthonormal Matrix $$Q$$가 있다고 가정하겠습니다.
+
+$$
+Q=\begin{bmatrix}
+\mathbf{q}_1&\mathbf{q}_2&\cdots&\mathbf{q}_n
+\end{bmatrix}
+$$
+
+각 열벡터가 정규직교 관계를 만족한다면 다음과 같은 관계가 성립합니다.
+
+$$
+\mathbf{q}_i^T\mathbf{q}_j=
+\begin{cases}
+1 & i=j\\
+0 & i\neq j
+\end{cases}
+$$
+
+따라서 앞서 회전 행렬에서 살펴본 것과 동일한 방식으로 $$Q^TQ$$를 계산하면 다음과 같은 결과를 얻을 수 있습니다.
+
+$$
+\boxed{Q^TQ=I_n}
+$$
+
+여기서 $$I_n$$은 $$n\times n$$ 단위 행렬입니다. 정규직교하는 열벡터들은 선형독립이므로 이러한 행렬은 $$m\geq n$$인 경우에 존재할 수 있습니다.
+
+이때 주목해야 할 점은 `Orthonormal Matrix`가 반드시 정방행렬일 필요는 없다는 것입니다. 예를 들어 다음과 같은 $$3\times2$$ 행렬을 살펴보겠습니다.
+
+$$
+Q=\begin{bmatrix}
+1&0\\
+0&1\\
+0&0
+\end{bmatrix}
+$$
+
+두 열벡터는 서로 직교하며 각각의 크기가 1이므로 정규직교 관계를 만족합니다. 실제로 행렬의 곱을 계산하면 다음과 같습니다.
+
+$$
+Q^TQ=
+\begin{bmatrix}
+1&0&0\\
+0&1&0
+\end{bmatrix}
+\begin{bmatrix}
+1&0\\
+0&1\\
+0&0
+\end{bmatrix}
+=\begin{bmatrix}
+1&0\\
+0&1
+\end{bmatrix}=I_2
+$$
+
+하지만 반대 순서로 행렬의 곱을 수행하면 다음과 같습니다.
+
+$$
+QQ^T=
+\begin{bmatrix}
+1&0\\
+0&1\\
+0&0
+\end{bmatrix}
+\begin{bmatrix}
+1&0&0\\
+0&1&0
+\end{bmatrix}
+=\begin{bmatrix}
+1&0&0\\
+0&1&0\\
+0&0&0
+\end{bmatrix}\neq I_3
+$$
+
+즉, 위의 행렬은 정규직교 행렬에 해당하지만 정방행렬이 아니므로 일반적인 의미의 역행렬은 존재하지 않습니다.
 
 ### **Orthogonal Matrix (직교 행렬)**
 
-서로 정규직교하는 열벡터들로 구성된 실수 정방행렬을 `Orthogonal Matrix(직교 행렬)`라고 합니다.
+우리가 참고하고 있는 [MIT 강의 자료](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/7ac32be444c25e48590f47573833ccc6_MIT18_06SCF11_Ses2.4sum.pdf)에서는 `Orthonormal Matrix`와 `Orthogonal Matrix`의 관계를 다음과 같이 설명합니다.
+
+> **A square orthonormal matrix Q is called an orthogonal matrix.**
+>
+> 정방 정규직교 행렬 Q를 직교 행렬이라고 합니다.
+
+즉, 정규직교하는 열벡터로 구성된 실수 행렬 중 정방행렬에 해당하는 행렬을 `Orthogonal Matrix(직교 행렬)`라고 합니다.
 
 일반적인 직교 행렬을 $$Q$$라고 표현하면 다음과 같은 관계가 성립합니다.
 
 $$
-Q^TQ=QQ^T=I
+Q^TQ=I
 $$
 
-따라서 앞서 회전 행렬에서 살펴본 것과 마찬가지로 다음과 같은 관계가 성립합니다.
+이때 $$Q$$는 정방행렬이므로 앞서 회전 행렬에서 살펴본 것과 마찬가지로 다음과 같은 관계가 성립합니다.
 
 $$
 \boxed{Q^{-1}=Q^T}
 $$
 
+따라서 다음과 같은 관계도 성립합니다.
+
+$$
+Q^TQ=QQ^T=I
+$$
+
 > **즉, 역행렬과 전치 행렬이 동일하다는 특성은 회전 행렬만의 특성이 아닌 직교 행렬의 일반적인 특성입니다.**
 
-> **열벡터가 정규직교 관계를 만족하면 항상 Orthogonal Matrix일까?**
-> : 직교 행렬은 정방행렬이어야 합니다. 예를 들어 정규직교하는 두 개의 3차원 열벡터로 구성된 행렬은 $$3\times2$$ 행렬입니다.
-> : 이러한 행렬 역시 $$Q^TQ=I_2$$라는 관계를 만족하지만 정방행렬이 아니므로 일반적인 의미의 역행렬은 존재하지 않습니다.
-> : > **따라서 직교 행렬을 정의할 때는 열벡터들의 정규직교성뿐만 아니라 정방행렬이라는 조건도 필요합니다.**
+> **벡터와 행렬에서의 Orthogonal과 Orthonormal**
+> : 앞서 벡터에서는 `Orthogonal(직교)`과 `Orthonormal(정규직교)`을 구분했습니다. 벡터들이 서로 직교하면서 각각의 크기가 1인 경우를 `Orthonormal`이라고 했습니다.
+> : 하지만 행렬에서는 `Orthogonal Matrix`라는 용어 자체가 열벡터들의 정규직교성을 포함하고 있습니다.
+> : 이번 포스트에서 참고한 MIT의 Linear Algebra 강의 자료에서는 정규직교하는 열벡터로 구성된 행렬을 `Orthonormal Matrix`라고 하며, 그중 정방행렬에 해당하는 행렬을 `Orthogonal Matrix`라고 정의합니다.
+> : 즉, 벡터에서는 직교 관계에 단위벡터라는 조건을 추가하면 정규직교 관계가 되지만, 행렬에서는 정규직교 행렬에 정방행렬이라는 조건을 추가하면 직교 행렬이 됩니다.
+> : 따라서 벡터와 행렬에서 사용하는 `Orthogonal`과 `Orthonormal`이라는 용어의 정의를 구분해서 이해할 필요가 있습니다.
 {: .prompt-info}
 
-### **Orthogonal Matrix는 모두 Rotation Matrix일까?**
+### **Special Orthogonal Matrix (특수 직교 행렬)**
+
+그렇다면 모든 `Orthogonal Matrix`가 `Rotation Matrix`에 해당할까요?
 
 모든 회전 행렬은 직교 행렬에 해당하지만, 모든 직교 행렬이 회전 행렬인 것은 아닙니다.
 
@@ -665,129 +762,23 @@ $$
 
 이는 벡터를 X축을 기준으로 반사시키는 변환이므로 순수한 회전 변환에 해당하지 않습니다.
 
-3차원 공간에서의 직교 행렬과 회전 행렬의 집합은 다음과 같이 정의할 수 있습니다.
+이처럼 직교 행렬 중 행렬식이 1인 행렬을 `Special Orthogonal Matrix(특수 직교 행렬)`라고 합니다. 2차원 및 3차원 공간에서 이러한 행렬은 순수한 회전 변환을 나타냅니다.
 
-- **Orthogonal Group**
+3차원 공간에서의 직교 행렬과 회전 행렬의 군(Group)은 다음과 같이 정의할 수 있습니다.
+
+- **Orthogonal Group (직교군)**
 : $$O(3)=\{Q\in\mathbb{R}^{3\times3}\mid Q^TQ=I\}$$
 
-- **Special Orthogonal Group**
+- **Special Orthogonal Group (특수 직교군)**
 : $$SO(3)=\{R\in\mathbb{R}^{3\times3}\mid R^TR=I,\ \det(R)=1\}$$
 
+따라서 다음과 같은 포함 관계가 성립합니다.
+
+$$
+SO(3)\subsetneq O(3)
+$$
+
 즉, 3차원 공간에서의 회전 행렬은 `Special Orthogonal Group`인 $$SO(3)$$에 속합니다. `Computer Vision`이나 `Robotics` 분야의 논문을 읽다 보면 $$R\in SO(3)$$라는 표현을 쓰는 경우를 간혹 볼 수 있으실 겁니다.
-
-## **계산 예시**
-
-지금까지 살펴본 회전 행렬의 특성을 실제 회전 행렬을 이용하여 확인해 보도록 하겠습니다.
-
-일반적으로 2차원 공간에서 벡터를 반시계 방향으로 $$\theta$$만큼 회전시키는 행렬은 다음과 같습니다.
-
-$$
-R(\theta)=
-\begin{bmatrix}
-\cos\theta & -\sin\theta\\
-\sin\theta & \cos\theta
-\end{bmatrix}
-$$
-
-이번 예시에서는 회전 각도를 30°로 설정하겠습니다.
-
-$$
-R(30^\circ)=
-\begin{bmatrix}
-\frac{\sqrt{3}}{2} & -\frac{1}{2}\\
-\frac{1}{2} & \frac{\sqrt{3}}{2}
-\end{bmatrix}
-$$
-
-### **회전 행렬의 역행렬과 전치 행렬 비교**
-
-먼저 일반적인 $$2\times2$$ 행렬의 역행렬을 구하는 공식을 이용하여 위의 회전 행렬의 역행렬을 구해보겠습니다.
-
-$$
-\begin{bmatrix}
-a&b\\
-c&d
-\end{bmatrix}^{-1}
-=
-\frac{1}{ad-bc}
-\begin{bmatrix}
-d&-b\\
--c&a
-\end{bmatrix}
-$$
-
-단, 행렬의 역행렬이 존재하기 위해서는 $$ad-bc\neq0$$이어야 합니다.
-
-위의 공식에 회전 행렬의 각 성분을 대입하면 다음과 같습니다.
-
-$$
-\begin{aligned}
-R(30^\circ)^{-1}
-&=
-\frac{1}{
-\frac{3}{4}+\frac{1}{4}
-}
-\begin{bmatrix}
-\frac{\sqrt{3}}{2} & \frac{1}{2}\\
--\frac{1}{2} & \frac{\sqrt{3}}{2}
-\end{bmatrix}\\[6pt]
-&=
-\begin{bmatrix}
-\frac{\sqrt{3}}{2} & \frac{1}{2}\\
--\frac{1}{2} & \frac{\sqrt{3}}{2}
-\end{bmatrix}
-\end{aligned}
-$$
-
-반면 기존 회전 행렬을 전치하면 다음과 같습니다.
-
-$$
-R(30^\circ)^T=
-\begin{bmatrix}
-\frac{\sqrt{3}}{2} & \frac{1}{2}\\
--\frac{1}{2} & \frac{\sqrt{3}}{2}
-\end{bmatrix}
-$$
-
-두 행렬을 비교해 보면 역행렬과 전치 행렬이 동일하다는 것을 확인할 수 있습니다.
-
-### **기하학적 관점에서의 확인**
-
-그렇다면 위에서 도출한 회전 행렬의 역행렬은 어떤 기하학적인 의미를 가질까요?
-
-벡터를 반시계 방향으로 30°만큼 회전시킨 후 기존 상태로 되돌리기 위해서는 반대 방향인 시계 방향으로 30°만큼 회전시키면 됩니다.
-
-즉, 기존 회전 각도가 30°라면 역변환에 해당하는 회전 각도는 -30°입니다.
-
-$$
-\begin{aligned}
-R(-30^\circ)
-&=
-\begin{bmatrix}
-\cos(-30^\circ)&-\sin(-30^\circ)\\
-\sin(-30^\circ)&\cos(-30^\circ)
-\end{bmatrix}\\[6pt]
-&=
-\begin{bmatrix}
-\frac{\sqrt{3}}{2} & \frac{1}{2}\\
--\frac{1}{2} & \frac{\sqrt{3}}{2}
-\end{bmatrix}
-\end{aligned}
-$$
-
-위의 결과를 앞서 계산한 역행렬 및 전치 행렬과 비교하면 세 행렬이 모두 동일하다는 것을 확인할 수 있습니다.
-
-$$
-R(30^\circ)^{-1}=R(30^\circ)^T=R(-30^\circ)
-$$
-
-일반적인 2차원 회전 행렬에서도 다음과 같은 관계가 성립합니다.
-
-$$
-\boxed{R(\theta)^{-1}=R(\theta)^T=R(-\theta)}
-$$
-
-> **즉, 회전 행렬을 전치하는 것은 기하학적으로 기존의 회전 변환을 되돌리는 역회전 행렬을 구하는 것과 동일합니다.**
 
 ## **마치며**
 
@@ -813,7 +804,18 @@ $$
 
 ## **References**
 
-- Kevin M. Lynch and Frank C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press, 2017. Chapter 3, Section 3.2.1, Rotation Matrices.
+- Kevin M. Lynch and Frank C. Park, *Modern Robotics: Mechanics, Planning, and Control*, Cambridge University Press, 2017.
+  - Chapter 3, Section 3.2.1, Rotation Matrices.
+  - Equations (3.17)–(3.19): Unit Norm and Orthogonality Conditions.
+  - Definitions 3.1 and 3.2: Special Orthogonal Groups SO(3) and SO(2).
+  - Proposition 3.1: Inverse and Transpose of a Rotation Matrix.
+  - Proposition 3.4: Length Preservation under Rotation.
   - [Modern Robotics - Rotation Matrices (Part 1 of 2)](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/)
 - Gilbert Strang, *Matrix Methods in Data Analysis, Signal Processing, and Machine Learning*, MIT OpenCourseWare, 18.065, Spring 2018.
-  - [Lecture 3: Orthonormal Columns in Q Give Q’Q = I](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-3-orthonormal-columns-in-q-give-q2019q-i/)
+  - Lecture 3: Orthonormal Columns and Orthogonal Matrices.
+  - Problem 4: Preservation of Lengths and Inner Products.
+  - [Lecture 3: Orthonormal Columns in Q Give Q'Q = I](https://ocw.mit.edu/courses/18-065-matrix-methods-in-data-analysis-signal-processing-and-machine-learning-spring-2018/resources/lecture-3-orthonormal-columns-in-q-give-q2019q-i/)
+- MIT OpenCourseWare, *18.06SC Linear Algebra*, Fall 2011, Lecture 17.
+  - p. 1, Orthonormal Vectors.
+  - p. 1, Orthonormal Matrix and Orthogonal Matrix.
+  - [Orthogonal matrices and Gram-Schmidt](https://ocw.mit.edu/courses/18-06sc-linear-algebra-fall-2011/7ac32be444c25e48590f47573833ccc6_MIT18_06SCF11_Ses2.4sum.pdf)
