@@ -38,7 +38,7 @@ tags: [computer vision, camera geometry, pinhole camera model, camera projection
 >
 > `Pinhole Camera Model`에서 `Centre of Projection`은 `Camera Centre(카메라 중심)` 또는 `Optical Centre(광학 중심)`라고도 합니다.
 >
-> 여기서 `Camera Centre`는 Camera 외형의 물리적인 중심이 아닌 이미지 형성 과정에서의 기하학적인 투영 중심을 의미합니다.
+> 여기서 `Camera Centre`는 `Camera` 외형의 물리적인 중심이 아닌 이미지 형성 과정에서의 기하학적인 투영 중심을 의미합니다.
 {: .prompt-info}
 
 그런데 이러한 이미지 형성 과정을 수학적으로 표현할 때는 실제 `Pinhole Camera`와 같이 이미지 평면을 반드시 투영 중심 뒤에 위치시킬 필요는 없습니다.
@@ -46,7 +46,9 @@ tags: [computer vision, camera geometry, pinhole camera model, camera projection
 ![2]({{ page.img_path }}/2.png){: .shadow .rounded-10 width='400'}
 *Physical Image Plane and Virtual Image Plane*
 
-위의 그림과 같이 물체와 투영 중심 사이에 `가상의 이미지 평면(Virtual Image Plane)`을 설정하더라도 물체의 각 지점과 투영 중심을 연결하는 직선은 동일합니다. 실제 이미지 평면에서는 반전된 이미지가 형성되는 반면, 가상의 이미지 평면에서는 물체와 동일한 방향의 이미지가 표현됩니다. 따라서 투영 중심을 원점으로 하고 물체가 위치한 방향을 양의 Z축으로 설정하면, 가상의 이미지 평면을 사용함으로써 이미지 반전에 따른 음의 부호 없이 투영 관계를 표현할 수 있습니다. 이러한 이미지 형성 과정을 기하학적으로 표현한 것이 아래의 그림입니다.
+위의 그림과 같이 물체와 투영 중심 사이에 `가상의 이미지 평면(Virtual Image Plane)`을 설정하더라도 물체의 각 지점과 투영 중심을 연결하는 직선은 동일합니다. 실제 이미지 평면에서는 반전된 이미지가 형성되는 반면, 가상의 이미지 평면에서는 물체와 동일한 방향의 이미지가 표현됩니다. 
+
+따라서 투영 중심을 원점으로 하고 물체가 위치한 방향을 양의 Z축으로 설정하면, 가상의 이미지 평면을 사용함으로써 이미지 반전에 따른 음의 부호 없이 투영 관계를 표현할 수 있습니다. 이러한 이미지 형성 과정을 기하학적으로 표현한 것이 아래의 그림입니다.
 
 ![3]({{ page.img_path }}/3.png){: .shadow .rounded-10}
 *Pinhole Camera Geometry (Reference: Multiple View Geometry in Computer Vision, Figure 6.1, p. 154)*
@@ -197,116 +199,35 @@ $$
 
 이러한 특성은 동일한 크기의 물체라도 깊이가 증가할수록 이미지상에서 작게 보이는 `원근 효과(Perspective Effect)`를 설명할 수 있습니다.
 
-## **Homogeneous Coordinates (동차 좌표)**
+### **Central Projection의 행렬 표현**
 
-앞서 `Pinhole Camera Model`을 기반으로 다음과 같은 투영식을 도출하였습니다.
+앞서 `Pinhole Camera Model`을 기반으로 다음과 같은 투영식을 도출했습니다.
 
 $$
-\mathbf{x} =
+\mathbf{x}=
 \begin{bmatrix}
 f\frac{X}{Z} \\
 f\frac{Y}{Z}
 \end{bmatrix}
 $$
 
-하지만 위의 식에는 입력 좌표 $Z$로 나누는 연산이 포함되어 있으므로, 일반적인 직교 좌표계에서는 하나의 선형 행렬 연산으로 표현할 수 없습니다. 이를 동차 좌표 사이의 선형 행렬 연산으로 표현하기 위해 사용하는 것이 바로 `Homogeneous Coordinates(동차 좌표)`입니다.
+위의 식에는 입력 좌표 $Z$로 나누는 연산이 포함되어 있으므로, 일반적인 직교 좌표에서는 하나의 선형 행렬 연산으로 표현할 수 없습니다. 하지만 `Homogeneous Coordinates(동차 좌표)`를 이용하면 투영 관계를 동차 좌표 사이의 행렬 곱으로 표현할 수 있습니다.
 
-### **Homogeneous Coordinates란?**
+> **Homogeneous Coordinates (동차 좌표)**
+> : `Homogeneous Coordinates`는 `Projective Geometry(사영 기하학)`에서 사용하는 좌표 표현 방식으로, 기존 좌표에 하나의 좌표 성분을 추가하여 점을 표현합니다.
+> : 자세한 내용은 ["Affine Transformation과 Homogeneous Coordinates"](../affine-transformation/#homogeneous-coordinates동차좌표란) 포스트를 참고해 주세요.
+{: .prompt-info}
 
-`Homogeneous Coordinates`는 `사영 기하학(Projective Geometry)`에서 점을 표현하는 좌표 방식으로, 유한한 점의 경우 기존 좌표에 하나의 좌표 성분을 추가하여 표현할 수 있습니다.
-
-예를 들어 2차원 공간상의 점 $(x,y)^T$는 동차 좌표계에서 다음과 같이 표현할 수 있습니다.
+먼저 앞서 도출한 투영식을 동차 좌표로 표현한 후, $Z\neq0$인 경우 각 성분에 $Z$를 곱하면 다음과 같습니다.
 
 $$
+Z
 \begin{bmatrix}
 x \\
 y \\
 1
 \end{bmatrix}
-$$
-
-여기서 중요한 특징은 동차 좌표 벡터의 모든 성분에 0이 아닌 동일한 상수를 곱하더라도 동일한 점을 표현한다는 것입니다.
-
-$$
-\begin{bmatrix}
-x \\
-y \\
-1
-\end{bmatrix}
-\sim
-\begin{bmatrix}
-\lambda x \\
-\lambda y \\
-\lambda
-\end{bmatrix},
-\quad \lambda \neq 0
-$$
-
-여기서 $\sim$은 두 동차 좌표 벡터가 동일한 점을 표현한다는 의미입니다.
-
-예를 들어 다음의 세 동차 좌표 벡터는 모두 동일한 2차원 공간상의 점 $(2,3)^T$를 표현합니다.
-
-$$
-\begin{bmatrix}
-2 \\ 3 \\ 1
-\end{bmatrix}
-\sim
-\begin{bmatrix}
-4 \\ 6 \\ 2
-\end{bmatrix}
-\sim
-\begin{bmatrix}
-6 \\ 9 \\ 3
-\end{bmatrix}
-$$
-
-따라서 동차 좌표로 표현된 유한한 점을 기존의 직교 좌표로 변환하려면 마지막 좌표 성분으로 나누면 됩니다.
-
-$$
-\begin{bmatrix}
-a \\ b \\ w
-\end{bmatrix}
-\mapsto
-\begin{bmatrix}
-a/w \\ b/w
-\end{bmatrix},
-\quad w \neq 0
-$$
-
-마찬가지로 3차원 공간상의 점 $(X,Y,Z)^T$는 다음과 같은 동차 좌표로 표현할 수 있습니다.
-
-$$
-\begin{bmatrix}
-X \\ Y \\ Z \\ 1
-\end{bmatrix}
-$$
-
-정리하면 다음과 같습니다.
-
-| 구분 | Cartesian Coordinates | Homogeneous Coordinates |
-|:---:|:---:|:---:|
-| 2D Point | $(x,y)^T$ | $(x,y,1)^T$ |
-| 3D Point | $(X,Y,Z)^T$ | $(X,Y,Z,1)^T$ |
-
-### **Central Projection의 행렬 표현**
-
-그렇다면 앞서 도출한 `Central Projection`을 `Homogeneous Coordinates`를 이용하여 어떻게 행렬 연산으로 표현할 수 있을까요?
-
-앞서 도출한 투영식을 동차 좌표로 표현하면 다음과 같습니다.
-
-$$
-\begin{bmatrix}
-f\frac{X}{Z} \\
-f\frac{Y}{Z} \\
-1
-\end{bmatrix}
-$$
-
-`Homogeneous Coordinates`에서는 모든 좌표 성분에 0이 아닌 동일한 상수를 곱하더라도 동일한 점을 표현한다고 하였습니다.
-
-따라서 $Z \neq 0$인 경우 위의 동차 좌표 벡터에 $Z$를 곱하면 다음과 같습니다.
-
-$$
+=
 Z
 \begin{bmatrix}
 f\frac{X}{Z} \\
@@ -321,7 +242,7 @@ Z
 \end{bmatrix}
 $$
 
-이를 행렬의 곱으로 표현하면 다음과 같습니다.
+이를 3차원 점의 동차 좌표를 이용한 행렬의 곱으로 표현하면 다음과 같습니다.
 
 $$
 \begin{bmatrix}
@@ -347,19 +268,28 @@ $$
 
 $$
 \boxed{
-\mathbf{x}_h = P\mathbf{X}_h
+\mathbf{x}_h=P\mathbf{X}_h
 }
 $$
 
 여기서 각 변수는 다음과 같습니다.
 
-- $\mathbf{X}_h$: 동차 좌표로 표현된 3차원 공간상의 점($4\times1$ Vector)
-- $\mathbf{x}_h$: 동차 좌표로 표현된 2차원 이미지 평면상의 점($3\times1$ Vector)
+- $\mathbf{X}_h=(X,Y,Z,1)^T$: 동차 좌표로 표현된 3차원 공간상의 점($4\times1$ Vector)
+- $\mathbf{x}_h=P\mathbf{X}_h=(fX,fY,Z)^T$: 행렬 연산의 결과로 얻은 2차원 이미지 평면상의 점의 동차 좌표($3\times1$ Vector)
 - $P$: 3차원 공간상의 점을 이미지 평면상의 점으로 투영하는 `Camera Projection Matrix`($3\times4$ Matrix)
 
-> **즉, `Homogeneous Coordinates`를 사용함으로써 기존의 좌표 표현에서는 비선형적인 투영 관계를 동차 좌표 사이의 선형 행렬 연산으로 표현할 수 있습니다.**
+다만 행렬 연산의 결과인 $\mathbf{x}_h$는 동차 좌표로 표현되어 있으므로, 실제 이미지 평면상의 2차원 좌표 $(x,y)^T$를 얻기 위해서는 마지막 성분인 $Z$로 나누는 과정이 필요합니다. 원근 투영 과정에서 수행되는 이러한 나눗셈을 `Perspective Division`이라고 합니다.
 
-다만 실제 이미지 평면상의 2차원 좌표를 구하기 위해서는 행렬 연산 이후 마지막 좌표 성분인 $Z$로 나누는 과정이 여전히 필요합니다. `Homogeneous Coordinates`에서는 모든 좌표 성분을 0이 아닌 동일한 값으로 나누더라도 같은 점을 나타내므로, $Z$로 나누기 전과 후의 동차좌표는 동일한 점을 나타냅니다. 하지만 우리가 실제로 확인하고자 하는 이미지 평면상의 2차원 좌표는 `Cartesian Coordinates`이므로, 각 좌표 성분을 $Z$로 나누어 마지막 좌표 성분을 1로 만든 후 해당 성분을 제외합니다. 이때 마지막 좌표 성분으로 나누는 연산을 `Perspective Division`이라고 합니다.
+$$
+\mathbf{x}=
+\begin{bmatrix}
+fX/Z \\
+fY/Z
+\end{bmatrix},
+\quad Z\neq0
+$$
+
+> **즉, `Homogeneous Coordinates`를 이용하면 투영 관계를 하나의 행렬 곱으로 표현할 수 있으며, 이후 `Perspective Division`을 통해 실제 2차원 이미지 좌표를 구할 수 있습니다.**
 
 ## **Camera Intrinsic Parameters (카메라 내부 파라미터)**
 
@@ -771,13 +701,22 @@ $$
 따라서 카메라 좌표계에서 표현된 3차원 점을 이미지상의 픽셀 좌표로 투영하는 관계는 다음과 같이 표현할 수 있습니다.
 
 $$
+\begin{aligned}
 Z
 \begin{bmatrix}
 u \\
 v \\
 1
 \end{bmatrix}
-=
+&= K[I\mid\mathbf{0}] 
+\begin{bmatrix}
+X \\
+Y \\
+Z \\
+1
+\end{bmatrix}\\[8pt]
+&=K\left(I\begin{bmatrix}X\\Y\\Z\end{bmatrix}+\mathbf{0}\cdot1\right)\\[8pt]
+&=
 \underbrace{
 \begin{bmatrix}
 f_x & s & c_x \\
@@ -790,7 +729,10 @@ X \\
 Y \\
 Z
 \end{bmatrix}
+\end{aligned}
 $$
+
+위의 식에서 $[I\mid\mathbf{0}]$과 3차원 점의 동차 좌표 사이의 행렬 곱을 먼저 수행했습니다. 이 과정은 [Block Matrix(블록 행렬)의 곱셈](../matrix-multiplication)을 이용한 것이며, 입력 좌표의 마지막 성분이 1인 경우 기존 3차원 점의 비동차 좌표와 동일한 결과를 얻습니다.
 
 > **즉, `Camera Intrinsic Matrix`는 카메라 좌표계에서 표현된 3차원 점을 이미지상의 픽셀 좌표로 투영하는 데 필요한 내부 파라미터들을 하나의 행렬로 표현한 것입니다.**
 
@@ -929,7 +871,9 @@ $$
 
 #### **Homogeneous Coordinates를 이용한 좌표계 변환**
 
-앞서 살펴본 좌표계 변환을 `Homogeneous Coordinates`를 이용하여 표현하면 다음과 같습니다.
+앞서 도출한 좌표계 변환식 $\mathbf{X}_{cam}=R\mathbf{X}_w+\mathbf{t}$는 `Rigid Body Transformation(강체 변환)`에 해당하며, `Affine Transformation(아핀 변환)`의 한 종류입니다. 이를 `Homogeneous Coordinates`를 이용하면 하나의 행렬 곱으로 표현할 수 있습니다. 해당 변환의 수학적인 유도 과정은 ["Affine Transformation과 Homogeneous Coordinates"](../affine-transformation/#homogeneous-coordinates동차좌표란) 포스트를 참고해 주세요.
+
+따라서 앞서 도출한 좌표계 변환을 다음과 같이 표현할 수 있습니다.
 
 $$
 \begin{bmatrix}
@@ -1018,26 +962,11 @@ R & \mathbf{t} \\
 \mathbf{X}_{w,h}
 $$
 
-이때 다음과 같은 행렬 연산이 성립합니다.
-
-따라서 위의 두 식을 결합하면 다음과 같습니다.
-
-$$
-\mathbf{x}_h
-=
-K[I\mid\mathbf{0}]
-\begin{bmatrix}
-R & \mathbf{t} \\
-\mathbf{0}^T & 1
-\end{bmatrix}
-\mathbf{X}_{w,h}
-$$
-
 이때 행렬의 곱셈에서는 `결합법칙(Associative Law)`이 성립하므로, 다음과 같이 두 행렬의 곱을 먼저 계산할 수 있습니다.
 
 $$
 \begin{aligned}
-[I\mid\mathbf{0}]
+\left[I\mid\mathbf{0}\right]
 \begin{bmatrix}
 R & \mathbf{t} \\
 \mathbf{0}^T & 1
@@ -1055,7 +984,7 @@ R & \mathbf{t}
 \end{aligned}
 $$
 
-위의 연산은 `Block Matrix(블록 행렬)`의 곱셈에 해당합니다. 여기서 $$I$$는 단위 행렬이므로 $$IR=R$$, $$I\mathbf{t}=\mathbf{t}$$가 성립하며, 영벡터를 포함하는 나머지 항은 각각 영행렬과 영벡터가 됩니다.
+위의 연산은 [`Block Matrix(블록 행렬)`의 곱셈](../matrix-multiplication)에 해당합니다. 여기서 $$I$$는 단위 행렬이므로 $$IR=R$$, $$I\mathbf{t}=\mathbf{t}$$가 성립하며, 영벡터를 포함하는 나머지 항은 각각 영행렬과 영벡터가 됩니다.
 
 따라서 최종적인 `Camera Projection Equation`은 다음과 같이 표현할 수 있습니다.
 
@@ -1134,7 +1063,7 @@ $$
 
 이번 포스트에서는 `Pinhole Camera Model`의 기하학적 구조를 살펴보고, 이를 기반으로 기본적인 `Central Projection Equation`을 도출했습니다.
 
-이후 `Homogeneous Coordinates`를 이용하여 비선형적인 투영 관계를 동차 좌표 사이의 선형 행렬 연산으로 표현했으며, 실제 이미지상의 픽셀 좌표를 구하기 위해 필요한 내부 파라미터와 서로 다른 3차원 좌표계 사이의 관계를 나타내는 외부 파라미터를 살펴보았습니다.
+이후 기본적인 투영 관계를 행렬의 곱으로 표현하고, 실제 이미지상의 픽셀 좌표를 구하기 위해 필요한 내부 파라미터와 서로 다른 3차원 좌표계 사이의 관계를 나타내는 외부 파라미터를 살펴보았습니다. 이를 통해 두 파라미터를 하나의 `Camera Projection Matrix`로 표현할 수 있었습니다.
 
 최종적으로 도출한 `Camera Projection Matrix`는 다음과 같습니다.
 
